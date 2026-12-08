@@ -3,11 +3,13 @@ module IHaskell.Display.Dataframe where
 import           IHaskell.Display
 
 import qualified DataFrame as D
-import qualified DataFrame.Display.Web.Plot as Plot
-import DataFrame.Display.Web.Plot (HtmlPlot(..))
+import           DataFrame.Display.Web.Chart (Chart)
+import qualified DataFrame.Display.Web.Chart as Chart
+import qualified DataFrame.Display.Web.Chart.Typed as Typed
 import DataFrame (DataFrame)
 
-import qualified Data.Text as T
+import           Data.Aeson.Text (encodeToLazyText)
+import qualified Data.Text.Lazy as TL
 
 instance IHaskellDisplay DataFrame where
   display val = return $ Display [stringDisplay, markdownDisplay]
@@ -16,8 +18,8 @@ instance IHaskellDisplay DataFrame where
       stringDisplay = plain str
       markdownDisplay = markdown str
 
-instance IHaskellDisplay HtmlPlot where
-  display (HtmlPlot val) = return $ Display [stringDisplay, htmlDisplay]
-    where
-      stringDisplay = plain (T.unpack val)
-      htmlDisplay = html (T.unpack val)
+instance IHaskellDisplay Chart where
+  display c = return $ Display [vegalite (TL.unpack (encodeToLazyText (Chart.toVegaSpec c)))]
+
+instance IHaskellDisplay (Typed.Chart cols) where
+  display c = return $ Display [vegalite (TL.unpack (encodeToLazyText (Typed.toVegaSpec c)))]
