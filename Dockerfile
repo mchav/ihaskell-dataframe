@@ -111,7 +111,7 @@ RUN cd /opt && curl -L "https://github.com/gibiansky/IHaskell/tarball/$IHASKELL_
 RUN cd /opt && mv *IHaskell* IHaskell
 RUN fix-permissions /opt/IHaskell
 
-ARG IHASKELL_DISPLAY_COMMIT=38cfbb5b6c4f4134b549a964dc56ca043b03e09e
+ARG IHASKELL_DISPLAY_COMMIT=7668ecd49059b214d3ce282c2b3ae03a5072819a
 RUN cd /opt && curl -L "https://github.com/mchav/ihaskell-dataframe/tarball/$IHASKELL_DISPLAY_COMMIT" | tar xzf - 
 RUN cd /opt && mv *ihaskell-dataframe* ihaskell-dataframe 
 RUN fix-permissions /opt/ihaskell-dataframe
@@ -240,6 +240,9 @@ RUN conda install --quiet --yes \
 RUN conda install -c conda-forge ipychart
 
 USER root
+RUN ghc-pkg hide text-2.0.2 && \
+    sed -i '/^package-id text-2\.0\.2$/d' /home/${NB_USER}/.ghc/x86_64-linux-9.6.7/environments/default && \
+    find /opt /root /home -name '.ghc.environment.*' -exec sed -i '/^package-id text-2\.0\.2$/d' {} +
 COPY rc.hs /home/${NB_USER}/.ihaskell/rc.hs
 RUN fix-permissions "/home/${NB_USER}/.ihaskell"
 USER ${NB_USER}
