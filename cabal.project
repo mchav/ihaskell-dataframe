@@ -25,6 +25,8 @@ package hlint
   flags: +ghc-lib
 
 constraints:
+  any.Cabal installed,
+  any.Cabal-syntax installed,
   hlint >= 3.6 && < 3.8,
   ghc-lib-parser < 9.8,
   ghc-lib-parser-ex < 9.8,

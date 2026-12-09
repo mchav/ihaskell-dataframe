@@ -147,7 +147,7 @@ RUN cd /opt/cabal-project && \
     cabal install $CABAL_ARGS --lib \
     dataframe ihaskell-dataframe ihaskell \
     ihaskell-dataframe \
-    regex-tdfa containers cassava statistics \
+    regex-tdfa containers cassava \
     monad-bayes time aeson hvega ihaskell-hvega
 
 # Install IHaskell.Display libraries
@@ -169,7 +169,7 @@ RUN cd /opt/cabal-project && cabal build $CABAL_ARGS ihaskell --force-reinstalls
     && cabal install $CABAL_ARGS --lib dataframe ihaskell-dataframe \
     ihaskell time template-haskell \
     vector text containers array random unix directory regex-tdfa containers \
-    cassava statistics monad-bayes aeson bytestring hvega ihaskell-hvega \
+    cassava monad-bayes aeson bytestring hvega ihaskell-hvega \
     --force-reinstalls --install-method=copy --installdir=/opt/bin \
     && fix-permissions /opt/bin
 
