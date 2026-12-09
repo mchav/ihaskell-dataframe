@@ -28,12 +28,6 @@ package *
   shared: True
   executable-dynamic: True
 
-package libtorch-ffi
-    ghc-options: ${GHC_OPTIONS} -j${USED_NUM_CPU} +RTS -A128m -n2m -M${USED_MEM_GB} -RTS
-
-package hasktorch
-    ghc-options: -j${USED_NUM_CPU} +RTS -A128m -n2m -M${USED_MEMX2_GB} -RTS
-
 package vector
     ghc-options: -j${USED_NUM_CPU} +RTS -A128m -n2m -M${USED_MEMX2_GB} -RTS
 

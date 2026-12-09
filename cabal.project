@@ -19,7 +19,6 @@ packages:
   /opt/IHaskell/ihaskell-display/ihaskell-static-canvas/
   /opt/IHaskell/ihaskell-display/ihaskell-widgets/
   /opt/dataframe/
-  /opt/dataframe-hasktorch/
   /opt/ihaskell-dataframe/
 
 package hlint

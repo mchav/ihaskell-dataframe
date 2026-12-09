@@ -14,14 +14,10 @@ USER root
 # The global cabal configuration and package database will be here
 ENV CABAL_DIR=/opt/cabal
 ENV CABAL_CONFIG=${CABAL_DIR}/config
-ENV LIBTORCH_HOME=/opt/libtorch
-ENV LIBTORCH_CUDA_VERSION=cpu
 RUN mkdir -p $CABAL_DIR
 RUN touch $CABAL_CONFIG
-RUN mkdir -p $LIBTORCH_HOME
 RUN fix-permissions $CABAL_DIR
 RUN fix-permissions $CABAL_CONFIG
-RUN fix-permissions $LIBTORCH_HOME
 
 # Install system dependencies
 RUN apt-get update && apt-get install -yq --no-install-recommends \
@@ -90,9 +86,6 @@ RUN mkdir -p ${CABAL_DIR}
 # Create global cabal.project
 RUN mkdir -p /opt/cabal-project
 COPY cabal.project /opt/cabal-project/cabal.project
-COPY setup_torch.sh /opt/cabal-project/setup_torch.sh
-RUN chmod +x /opt/cabal-project/setup_torch.sh
-RUN cd /opt/cabal-project && /opt/cabal-project/setup_torch.sh
 RUN chown --recursive $NB_UID:users /opt/cabal-project \
     && fix-permissions /opt/cabal-project
 
@@ -126,9 +119,8 @@ RUN fix-permissions /opt/ihaskell-dataframe
 ARG DATAFRAME_COMMIT=26d81eafce90e072d492928aebed8502ecb7c2f7
 RUN cd /opt && curl  -L "https://github.com/DataHaskell/dataframe/tarball/$DATAFRAME_COMMIT" | tar xzf - 
 RUN cd /opt && mv *DataHaskell-dataframe* dataframe
-RUN cd /opt/dataframe && mv *dataframe-hasktorch* /opt/dataframe-hasktorch
+RUN cd /opt/dataframe
 RUN fix-permissions /opt/dataframe
-RUN fix-permissions /opt/dataframe-hasktorch
 
 ARG HVEGA_COMMIT=5e18d53b7748dc5e23c6cd6c38dc722f01e2dde6
 
@@ -149,13 +141,12 @@ RUN cabal update
 # Note that we are using the cabal.project in /opt/cabal-project
 RUN cd /opt/cabal-project \
     && fix-permissions /opt/IHaskell \
-    && fix-permissions $LIBTORCH_HOME \
     && fix-permissions $CABAL_DIR
 
 RUN cd /opt/cabal-project && \
     cabal install $CABAL_ARGS --lib \
     dataframe ihaskell-dataframe ihaskell \
-    dataframe-hasktorch hasktorch random ihaskell-dataframe \
+    ihaskell-dataframe \
     regex-tdfa containers cassava statistics \
     monad-bayes time aeson hvega ihaskell-hvega
 
@@ -170,15 +161,13 @@ RUN cd /opt/cabal-project && \
 # RUN cd /opt/cabal-project && cabal build $CABAL_ARGS ihaskell-widgets && cabal install --lib ihaskell-widgets
 
 RUN fix-permissions $CABAL_DIR \
-    && fix-permissions $LIBTORCH_HOME \
     && fix-permissions /opt/IHaskell \
     && fix-permissions /opt/ihaskell-dataframe \
-    && fix-permissions /opt/dataframe-hasktorch \
     && fix-permissions /opt/dataframe
 
 RUN cd /opt/cabal-project && cabal build $CABAL_ARGS ihaskell --force-reinstalls \
-    && cabal install $CABAL_ARGS --lib dataframe ihaskell-dataframe hasktorch \
-    ihaskell dataframe-hasktorch ihaskell-dataframe time ihaskell template-haskell \
+    && cabal install $CABAL_ARGS --lib dataframe ihaskell-dataframe \
+    ihaskell time template-haskell \
     vector text containers array random unix directory regex-tdfa containers \
     cassava statistics monad-bayes aeson bytestring hvega ihaskell-hvega \
     --force-reinstalls --install-method=copy --installdir=/opt/bin \

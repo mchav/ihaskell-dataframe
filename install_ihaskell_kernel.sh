@@ -52,7 +52,7 @@ EOF
     done
     
     # Add custom packages
-    for pkg in dataframe ihaskell-aeson ihaskell-blaze ihaskell-gnuplot ihaskell-graphviz ihaskell-hatex ihaskell-juicypixels ihaskell-widgets dataframe-hasktorch ihaskell-dataframe hasktorch; do
+    for pkg in dataframe ihaskell-aeson ihaskell-blaze ihaskell-gnuplot ihaskell-graphviz ihaskell-hatex ihaskell-juicypixels ihaskell-widgets ihaskell-dataframe; do
         PKG_ID=$(cabal exec -- ghc-pkg field $pkg id --simple-output 2>/dev/null | head -1)
         if [ ! -z "$PKG_ID" ]; then
             echo "package-id $PKG_ID" >> "$GHC_ENV_FILE"
