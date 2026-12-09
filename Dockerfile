@@ -155,7 +155,7 @@ RUN cd /opt/cabal-project \
 RUN cd /opt/cabal-project && \
     cabal install $CABAL_ARGS --lib \
     dataframe ihaskell-dataframe ihaskell \
-    dataframe-hasktorch ihaskell-dataframe \
+    dataframe-hasktorch hasktorch random ihaskell-dataframe \
     regex-tdfa containers cassava statistics \
     monad-bayes time aeson hvega ihaskell-hvega
 

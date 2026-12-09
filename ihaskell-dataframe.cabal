@@ -38,12 +38,8 @@ library
   build-depends: base >=4.7 && <5
     , aeson >= 0.11.0.0 && < 3
     , dataframe >= 2.1.0.2
-    , dataframe-hasktorch >= 0.1.0.2 && < 1
-    , hasktorch >= 0.2.1.6 && < 1
     , ihaskell >= 0.13.0.0 && < 0.14
     , text >= 2.0 && < 3
-    , random-shuffle >= 0.0.4 && < 1
-    , random >= 1.3.0 && < 2
   default-language: Haskell2010
 
 executable ihaskell-dataframe-exe
@@ -57,12 +53,8 @@ executable ihaskell-dataframe-exe
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends: base >=4.7 && <5
     , dataframe >= 1
-    , dataframe-hasktorch >= 0.1.0.2 && < 1
-    , hasktorch >= 0.2.1.6 && < 1
     , ihaskell >= 0.13.0.0 && < 1
     , text >= 2.0 && < 3
-    , random-shuffle >= 0.0.4 && < 1
-    , random >= 1.3.0 && < 2
   default-language: Haskell2010
 
 test-suite ihaskell-dataframe-test
