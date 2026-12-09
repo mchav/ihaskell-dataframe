@@ -111,7 +111,7 @@ RUN cd /opt && curl -L "https://github.com/gibiansky/IHaskell/tarball/$IHASKELL_
 RUN cd /opt && mv *IHaskell* IHaskell
 RUN fix-permissions /opt/IHaskell
 
-ARG IHASKELL_DISPLAY_COMMIT=409750e5e40c58f45571b10f5e5a1030ecf45a52
+ARG IHASKELL_DISPLAY_COMMIT=38cfbb5b6c4f4134b549a964dc56ca043b03e09e
 RUN cd /opt && curl -L "https://github.com/mchav/ihaskell-dataframe/tarball/$IHASKELL_DISPLAY_COMMIT" | tar xzf - 
 RUN cd /opt && mv *ihaskell-dataframe* ihaskell-dataframe 
 RUN fix-permissions /opt/ihaskell-dataframe
@@ -148,7 +148,7 @@ RUN cd /opt/cabal-project && \
     dataframe ihaskell-dataframe ihaskell \
     ihaskell-dataframe \
     regex-tdfa containers cassava \
-    monad-bayes time aeson hvega ihaskell-hvega
+    time aeson hvega ihaskell-hvega
 
 # Install IHaskell.Display libraries
 # https://github.com/gibiansky/IHaskell/tree/master/ihaskell-display
@@ -169,7 +169,7 @@ RUN cd /opt/cabal-project && cabal build $CABAL_ARGS ihaskell --force-reinstalls
     && cabal install $CABAL_ARGS --lib dataframe ihaskell-dataframe \
     ihaskell time template-haskell \
     vector text containers array random unix directory regex-tdfa containers \
-    cassava monad-bayes aeson bytestring hvega ihaskell-hvega \
+    cassava aeson bytestring hvega ihaskell-hvega \
     --force-reinstalls --install-method=copy --installdir=/opt/bin \
     && fix-permissions /opt/bin
 
