@@ -111,12 +111,12 @@ RUN cd /opt && curl -L "https://github.com/gibiansky/IHaskell/tarball/$IHASKELL_
 RUN cd /opt && mv *IHaskell* IHaskell
 RUN fix-permissions /opt/IHaskell
 
-ARG IHASKELL_DISPLAY_COMMIT=946371d0d2b08b370e28de7cf86b447284713c0a
+ARG IHASKELL_DISPLAY_COMMIT=409750e5e40c58f45571b10f5e5a1030ecf45a52
 RUN cd /opt && curl -L "https://github.com/mchav/ihaskell-dataframe/tarball/$IHASKELL_DISPLAY_COMMIT" | tar xzf - 
 RUN cd /opt && mv *ihaskell-dataframe* ihaskell-dataframe 
 RUN fix-permissions /opt/ihaskell-dataframe
 
-ARG DATAFRAME_COMMIT=26d81eafce90e072d492928aebed8502ecb7c2f7
+ARG DATAFRAME_COMMIT=96ff58ad8033fee07c6d9d33f514cc2a32182216
 RUN cd /opt && curl  -L "https://github.com/DataHaskell/dataframe/tarball/$DATAFRAME_COMMIT" | tar xzf - 
 RUN cd /opt && mv *DataHaskell-dataframe* dataframe
 RUN cd /opt/dataframe
