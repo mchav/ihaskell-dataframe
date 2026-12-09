@@ -5,19 +5,6 @@ packages:
   /opt/IHaskell/
   /opt/IHaskell/ipython-kernel/
   /opt/IHaskell/ghc-parser/
-  /opt/IHaskell/ihaskell-display/ihaskell-aeson/
-  /opt/IHaskell/ihaskell-display/ihaskell-blaze/
-  /opt/IHaskell/ihaskell-display/ihaskell-charts/
-  /opt/IHaskell/ihaskell-display/ihaskell-diagrams/
-  /opt/IHaskell/ihaskell-display/ihaskell-gnuplot/
-  /opt/IHaskell/ihaskell-display/ihaskell-graphviz/
-  /opt/IHaskell/ihaskell-display/ihaskell-hatex/
-  /opt/IHaskell/ihaskell-display/ihaskell-juicypixels/
-  /opt/IHaskell/ihaskell-display/ihaskell-magic/
-  /opt/IHaskell/ihaskell-display/ihaskell-plot/
-  /opt/IHaskell/ihaskell-display/ihaskell-rlangqq/
-  /opt/IHaskell/ihaskell-display/ihaskell-static-canvas/
-  /opt/IHaskell/ihaskell-display/ihaskell-widgets/
   /opt/dataframe/
   /opt/ihaskell-dataframe/
 
@@ -25,8 +12,8 @@ package hlint
   flags: +ghc-lib
 
 constraints:
-  any.Cabal installed,
-  any.Cabal-syntax installed,
+  any.Cabal == 3.10.3.0,
+  any.Cabal-syntax == 3.10.3.0,
   hlint >= 3.6 && < 3.8,
   ghc-lib-parser < 9.8,
   ghc-lib-parser-ex < 9.8,
